@@ -7,7 +7,7 @@
 <meta name="description" content="JOUD is a premium ready-to-wear house working in black, white, and gold. Shop tees, hoodies, jackets, cargos, shirts, and accessories." />
 <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="on-light">
 
 <header class="site-header" id="site-header"></header>
 
@@ -36,25 +36,53 @@
   </section>
 
   <!-- MARQUEE -->
-  <div class="marquee-band">
-  <div class="marquee-track">
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>FOR QUALITY ORIENTED</span>
+        <i>◆</i>
+        <span>NEW SEASON</span>
+        <i>◆</i>
+        <span>PREMIUM FABRICATION</span>
+        <i>◆</i>
+        <span>LUXURY STREETWEAR</span>
+        <i>◆</i>
+      </div>
 
-    <!-- First copy -->
-    <span>Nationwide Shipping</span>
-    <span>New Season</span>
-    <span>Premium Essentials</span>
-    <span>For Quality Oriented</span>
-    <span>Nationwide Shipping</span>
+      <div class="marquee-content">
+        <span>FOR QUALITY ORIENTED</span>
+        <i>◆</i>
+        <span>NEW SEASON</span>
+        <i>◆</i>
+        <span>PREMIUM FABRICATION</span>
+        <i>◆</i>
+        <span>LUXURY STREETWEAR</span>
+        <i>◆</i>
+      </div>
 
-    <!-- Second copy — identical -->
-    <span>Nationwide Shipping</span>
-    <span>New Season</span>
-    <span>Premium Essentials</span>
-    <span>For Quality Oriented</span>
-    <span>Nationwide Shipping</span>
+      <div class="marquee-content">
+        <span>FOR QUALITY ORIENTED</span>
+        <i>◆</i>
+        <span>NEW SEASON</span>
+        <i>◆</i>
+        <span>PREMIUM FABRICATION</span>
+        <i>◆</i>
+        <span>LUXURY STREETWEAR</span>
+        <i>◆</i>
+      </div>
 
+      <div class="marquee-content">
+        <span>FOR QUALITY ORIENTED</span>
+        <i>◆</i>
+        <span>NEW SEASON</span>
+        <i>◆</i>
+        <span>PREMIUM FABRICATION</span>
+        <i>◆</i>
+        <span>LUXURY STREETWEAR</span>
+        <i>◆</i>
+      </div>
+    </div>
   </div>
-</div>
 
   <!-- NEW ARRIVALS -->
   <section class="section on-light" id="new-arrivals">
@@ -98,16 +126,29 @@
     </div>
   </section>
 
-  <!-- SHOP BY -->
-  <section class="section section-tight on-light" style="border-top:1px solid var(--line)">
+  <!-- SHOP BY SECTION (Men / Women) -->
+  <section class="section section-tight shop-by-dark" style="border-top:1px solid var(--line)">
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
-          <p class="eyebrow">Shop By</p>
-          <h2 class="section-title">Men &amp; Women</h2>
+          <p class="eyebrow">Find Your Edit</p>
+          <h2 class="section-title">Shop by section</h2>
         </div>
       </div>
-      <div class="genders-grid" id="genders-grid"></div>
+      <div class="edit-grid" id="genders-grid"></div>
+    </div>
+  </section>
+
+  <!-- SHOP BY CATEGORY -->
+  <section class="section section-tight shop-by-light" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Find Your Form</p>
+          <h2 class="section-title">Shop by category</h2>
+        </div>
+      </div>
+      <div class="cat-grid" id="category-grid"></div>
     </div>
   </section>
 
@@ -177,15 +218,23 @@
     </a>`;
   }).join("");
 
-  // Shop By — Men / Women
-  document.getElementById("genders-grid").innerHTML = GENDERS.map(g => {
-    const rep = PRODUCTS.find(p => p.gender === g.id);
-    return `
-    <a href="shop.html?gender=${g.id}" class="category-tile" data-reveal>
-      <img src="${rep ? rep.images[0] : ''}" alt="${g.name}" loading="lazy" />
-      <span>${g.name}</span>
-    </a>`;
-  }).join("");
+  // Shop By Section — Men / Women (editorial dark tiles; add your own image inside each .edit-tile)
+  const EDIT_LABELS = { men: "01 / The Men's Edit", women: "02 / The Women's Edit" };
+  document.getElementById("genders-grid").innerHTML = GENDERS.map(g => `
+    <a href="shop.html?gender=${g.id}" class="edit-tile" data-reveal>
+      <!-- add product/lifestyle image for "${g.name}" here, e.g. <img src="..." alt="${g.name}" /> -->
+      <div class="edit-tile-label">${EDIT_LABELS[g.id] || ""}</div>
+      <div class="edit-tile-name">${g.name}<span class="arrow">&rarr;</span></div>
+    </a>`).join("");
+
+  // Shop By Category — T-Shirts / Sweatpants / Accessories (light tiles; add your own image inside each .cat-tile)
+  const CATEGORY_LABELS = { tshirts: "01 / Essentials", sweatpants: "02 / Movement", accessories: "03 / Finish the Look" };
+  document.getElementById("category-grid").innerHTML = CATEGORIES.map(c => `
+    <a href="shop.html?category=${c.id}" class="cat-tile" data-reveal>
+      <!-- add product/lifestyle image for "${c.name}" here, e.g. <img src="..." alt="${c.name}" /> -->
+      <div class="cat-tile-label">${CATEGORY_LABELS[c.id] || ""}</div>
+      <div class="cat-tile-name">${c.name}<span class="arrow">&rarr;</span></div>
+    </a>`).join("");
 
   // Split media image
   document.querySelector(".split-media").innerHTML =
